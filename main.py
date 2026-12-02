@@ -95,11 +95,20 @@ def shrink_to_fit(text):
     return text if text.strip() else "Day seven. Water, please."
 
 
-def main():
-    ranked = sorted(
-        CANDIDATES,
-        key=lambda c: (-total(c[1]), len(c[0])),
+def select_winner(candidates):
+    """Pick the winner: highest weighted score, then shortest line.
+
+    The third key (the text itself) makes the order fully deterministic
+    even when two candidates tie on both score and length.
+    """
+    return sorted(
+        candidates,
+        key=lambda c: (-total(c[1]), len(c[0]), c[0]),
     )
+
+
+def main():
+    ranked = select_winner(CANDIDATES)
     for text, scores in ranked:
         print(f"{total(scores)}/30  ({len(text)} chars)  {text}")
     winner = ranked[0][0]
